@@ -412,7 +412,7 @@ For `cellprob_threshold`: its negative values often lose cells at `flow=0.4`, wh
 
 In addition to tuning hyperparameters, such as the expected cell diameter, the confidence threshold `cellprob_threshold`, and `flow_threshold`, we can also try to further improve the segmentation. The segmentation is already good, but not perfect, especially for AZ-U, where under- and oversegmentation remain at any parameter settings. Compared with Watershed, this is not a serious problem, but we will still try to improve the segmentation. We will try to make the input data more complete and higher-contrast using:
 
-1. **Merging actin and tubulin into one cytoplasmic channel** using `np.maximum` ([Figure](#fig-merged-actin-tubulin)). Both proteins are located in the cytoplasm; when one of them is depolymerized, the other can partially compensate for the signal. Logically, this works like an "OR" operation between the two signals. We merge these channels both without CLAHE and after CLAHE, to compare whether there is a combined effect.
+1. **Merging actin and tubulin into one cytoplasmic channel** using `np.maximum` ([Figure](#fig-merged-actin-tubulin)). Both proteins are located in the cytoplasm; when one of them is depolymerized, the other can partially compensate for the signal. Logically, this works like an "OR" operation between the two signals. We test the merged channel both without CLAHE and with CLAHE applied after merging, to compare whether there is a combined effect.
 2. **CLAHE (Contrast-Limited Adaptive Histogram Equalization)** -- local contrast enhancement ([Figure](#fig-clahe-actin)). This method divides the image into small regions and normalizes the contrast separately within each region, while limiting the amplification so that noise does not increase too much. This is a standard method in medical imaging, including ultrasound, X-ray images, and histology.
 
 Both methods, together with the tuned hyperparameters, can complement each other.
@@ -425,7 +425,7 @@ Both methods, together with the tuned hyperparameters, can complement each other
 
 For CLAHE, we will use `equalize_adapthist`. It has two parameters:
 
-- `kernel_size=128` -- the size of the local window. The smaller the window, the more aggressive the local normalization. We choose a default parameter equal to 1/8 of 1024, which fits the size of our images.
+- `kernel_size=512` -- the size of the local window. The smaller the window, the more aggressive the local normalization. We use a window equal to 1/2 of 1024, the image height, which gives mild local normalization.
 - `clip_limit=0.01` -- limits the maximum contrast amplification within each local region. Values are normalized between 0 and 1; higher values give more contrast.
 
 <a id="fig-clahe-actin"></a>
