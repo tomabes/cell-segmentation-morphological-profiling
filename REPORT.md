@@ -485,7 +485,7 @@ We check this in [Figure](#tab-boxplot). AZ-U has a strong outlier, which explai
 
 *Cell counts per field by compound and plate*
 
-[Figure](#tab-boxplot) also shows that DMSO fields from different plates are close in cell count, with approximately 250--300 objects per field and a median around 280. This is a high and relatively stable control. It suggests that the plates can be compared with each other, because their controls are similar.
+[Figure](#tab-boxplot) also shows that DMSO fields from different plates are close in cell count, with approximately 235--345 objects per field and a median around 280. This is a high and relatively stable control. It suggests that the plates can be compared with each other, because their controls are similar.
 
 Regarding the similarity between plates, we clearly see clusters by compound. Etoposide and AZ258 are especially compact, and they also have the lowest number of objects. This could be an important sign of drug effect if the effect is truly biological. It could be explained by reduced cell survival under drug treatment. However, this requires consultation with a biologist and validation on a larger sample. Our small dataset does not allow us to make such strong conclusions. We can only state that, in this work, the number of cells is visually consistent with the Cellpose mask overlays.
 
