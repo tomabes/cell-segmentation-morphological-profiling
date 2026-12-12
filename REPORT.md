@@ -12,6 +12,8 @@ This project uses an interpretable subset of cells treated with 5 compounds came
 
 The aim of the project is to develop a pipeline for cell segmentation, extracting morphometric features, and comparing cellular phenotypes induced by different compounds. This strategy was introduced in previous studies by [Caie et al., 2010](https://doi.org/10.1158/1535-7163.MCT-09-1148) and [Ljosa et al., 2013](https://doi.org/10.1177/1087057113503553).
 
+The project is based on the cell segmentation seminar by Alexander Sarachakov from the [OpenBio](https://edu.openbio.ru/mlforbiomed) course "Machine Learning in Biology and Biomedicine". The seminar notebook provided the starting pipeline: BBBC021 data loading, preprocessing, the watershed baseline, Cellpose segmentation and morphometry. This project extends it with a different set of compounds, StarDist, Cellpose grid searches, treatment classifiers and a dose-response analysis.
+
 <a id="fig-dmso-reference-field-week9-39221-d02"></a>
 
 ![Dmso reference field Week9 39221 D02](report_assets/dmso-reference-field-week9-39221-d02.png)

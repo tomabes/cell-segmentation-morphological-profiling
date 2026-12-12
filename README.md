@@ -6,6 +6,10 @@ End-to-end microscopy workflow for segmenting drug-treated MCF-7 breast cancer c
 
 ![Project pipeline](assets/pipeline.png)
 
+## Background
+
+The project is based on the cell segmentation seminar by Alexander Sarachakov from the [OpenBio](https://edu.openbio.ru/mlforbiomed) course "Machine Learning in Biology and Biomedicine". The seminar notebook provided the starting pipeline: BBBC021 data loading, preprocessing, the watershed baseline, Cellpose segmentation and morphometry. This project extends it with a different set of compounds, StarDist, Cellpose grid searches, treatment classifiers and a dose-response analysis.
+
 ## What this project does
 
 - compares classical watershed, StarDist-guided watershed and Cellpose `cyto3` for whole-cell segmentation;
